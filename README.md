@@ -1,4 +1,52 @@
-# Agentic Project Management (APM)
+# apm-fhb: automated-handover experiment on Agentic Project Management
+
+> This repository is a copy of **[Agentic Project Management (APM)](https://github.com/sdi2200262/agentic-project-management)**
+> by sdi2200262 (CobuterMan), licensed under the [Mozilla Public License 2.0](LICENSE). It was copied at APM v0.5.0 in
+> November 2025 (not as a GitHub fork) to try automating APM's agent handovers and agent-to-agent messaging. All
+> credit for APM itself goes to its author. **For APM, use the upstream repository and `npm install -g agentic-pm`.**
+
+**Status:** an unfinished experiment, dormant since 2025-11-13 apart from Dependabot settings. Nothing it adds
+works end to end.
+
+## What this fork adds, as built
+
+Everything below is TypeScript under `src/` (about 45% of the 70,000 added lines), with Vitest tests under `tests/`.
+It was written over three days, 11–13 November 2025, against `.apm/Implementation_Plan.md`.
+
+- **State:** a SQLite database (better-sqlite3) with migrations; agent, task and session state machines; recovery.
+- **Inputs:** a wrapper around the beads `bd` CLI; scope parsing (`phase:1-2`, `task:1.1,1.2`, `agent:Name*`); config
+  from `~/.apm-auto/config.yml` and `.apm-auto/config.yml`.
+- **Communication:** a message protocol and routing, a watcher on APM memory files, and an event bus.
+- **Agents:** a spawner that starts Claude Code (`claude <prompt>`) as child processes, Manager orchestration,
+  Implementation-agent execution monitoring, and task-completion detection from memory logs.
+
+**Not wired up:** the `apm-auto` command (`src/cli`, built to `dist/` with `npm run build:ts`) only parses its
+arguments. `start`, `stop` and `resume` print "Not yet implemented", and `status` reports nothing yet. None of
+the modules above is called from the CLI, so no automated handover or agent-to-agent run happens. The plan and the
+agents' working logs are in [`.apm/`](.apm/).
+
+To look at it:
+
+```bash
+npm install
+npm run build:ts      # compiles src/ to dist/
+npm test              # Vitest
+node dist/cli/index.js start phase:1 --dry-run
+```
+
+**Releases:** nothing publishes on a normal merge. `publish-cli.yml` (inherited from upstream) bumps the version,
+pushes a tag and runs `npm publish` only when a PR merged into `main` carries a `release:*` label and changes `src/`,
+and this repository has no `NPM_TOKEN` secret. Don't add those labels here: the package name is upstream's
+`agentic-pm`.
+
+---
+
+## Upstream README (APM v0.5.0)
+
+The rest of this file is APM's own README as it was when copied. Its install commands install **upstream APM**
+from npm, not this fork.
+
+### Agentic Project Management (APM)
 
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](https://opensource.org/licenses/MPL-2.0) [![Version](https://img.shields.io/badge/version-v0.5.0-blue)](https://github.com/sdi2200262/agentic-project-management/releases/tag/v0.5.0)
 
